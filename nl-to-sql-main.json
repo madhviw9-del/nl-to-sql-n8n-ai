@@ -1,0 +1,204 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ask-sql",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        32,
+        -256
+      ],
+      "id": "7d19b4dc-7edd-4c49-b14b-1e3b4301f73c",
+      "name": "Webhook",
+      "webhookId": "d3918562-838a-41a6-9185-fb6542ed7ae9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "18a08975-9f23-4853-abad-48cb4d683216",
+              "leftValue": "={{$json[\"content\"].startsWith(\"SELECT\")}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        608,
+        -256
+      ],
+      "id": "bfdefd06-9cee-481b-a8c1-affec54c4d8c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.text.replace(/`/g, '').replace(/^sql\\n?/m, '').trim() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        848,
+        -304
+      ],
+      "id": "f7294228-d18d-43ea-87b4-fe76476b276d",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "oG7vF9MzI4FsU7Y2",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1056,
+        -304
+      ],
+      "id": "08c55cb5-d17b-4214-abb4-5f806f15d852",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        328,
+        -32
+      ],
+      "id": "80ecad66-b114-4b7c-a707-740db87c596d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "LSIhM8HxDPn4S70F",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Convert this to SQL.\n\nDatabase schema:\ncustomers(id, name)\norders(id, customer_id, amount)\n\nQuestion:\n{{$json[\"body\"][\"question\"]}}\n\nOnly return a valid SELECT SQL query.\nDo not explain anything.",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "HumanMessagePromptTemplate",
+              "message": "=Convert this to SQL. Database schema: customers(id, name) orders(id, customer_id, amount)  Question: {{$json[\"body\"][\"question\"]}}  Only return SQL query. Do not explain anything."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        256,
+        -256
+      ],
+      "id": "55b9dd86-d6c9-446b-9e3b-8177805e4e25",
+      "name": "Basic LLM Chain"
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

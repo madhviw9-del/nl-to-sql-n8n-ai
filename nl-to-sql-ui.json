@@ -1,0 +1,67 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "sql-ui",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "19885ec6-07cd-4e69-97c3-6f9232dd02c9",
+      "name": "Webhook",
+      "webhookId": "e42bcf43-3115-41b7-a045-87469d0bd618"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>SQL Assistant</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}\n  :root{--bg:#0a0a0f;--surface:#13131a;--border:#2a2a3a;--accent:#00e5ff;--accent2:#7b2fff;--text:#e8e8f0;--muted:#6b6b80;--success:#00ffa3;--error:#ff4d6d}\n  body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px;background-image:radial-gradient(ellipse at 20% 20%,rgba(123,47,255,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(0,229,255,.06) 0%,transparent 50%)}\n  header{text-align:center;margin-bottom:48px}\n  header .tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:block}\n  header h1{font-size:clamp(32px,5vw,56px);font-weight:800;background:linear-gradient(135deg,#fff 30%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}\n  header p{color:var(--muted);margin-top:12px;font-size:15px}\n  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;width:100%;max-width:760px}\n  .input-area{display:flex;flex-direction:column;gap:12px}\n  label{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase}\n  .input-row{display:flex;gap:12px}\n  input[type=text]{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 18px;color:var(--text);font-family:'Syne',sans-serif;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}\n  input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,.1)}\n  input[type=text]::placeholder{color:var(--muted)}\n  button{background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:10px;padding:14px 28px;color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:opacity .2s,transform .1s;white-space:nowrap}\n  button:hover{opacity:.9;transform:translateY(-1px)}\n  button:disabled{opacity:.5;cursor:not-allowed;transform:none}\n  .suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}\n  .suggestion-chip{background:transparent;border:1px solid var(--border);border-radius:20px;padding:6px 14px;color:var(--muted);font-size:12px;cursor:pointer;transition:all .2s;font-family:'Space Mono',monospace}\n  .suggestion-chip:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.05)}\n  .divider{height:1px;background:var(--border);margin:28px 0;display:none}\n  .status-bar{font-family:'Space Mono',monospace;font-size:11px;display:none;align-items:center;gap:8px;margin-bottom:16px}\n  .status-bar .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite}\n  .status-bar.error .dot{background:var(--error);animation:none}\n  .status-bar.done .dot{background:var(--success);animation:none}\n  .result-section{display:none}\n  .result-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}\n  .result-meta span{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)}\n  .result-meta .count{color:var(--success);font-weight:700}\n  .table-wrapper{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}\n  table{width:100%;border-collapse:collapse;font-size:14px}\n  thead tr{background:rgba(0,229,255,.05);border-bottom:1px solid var(--border)}\n  thead th{padding:12px 16px;text-align:left;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);white-space:nowrap}\n  tbody tr{border-bottom:1px solid rgba(42,42,58,.6);transition:background .15s}\n  tbody tr:last-child{border-bottom:none}\n  tbody tr:hover{background:rgba(255,255,255,.03)}\n  tbody td{padding:12px 16px;color:var(--text);font-family:'Space Mono',monospace;font-size:13px}\n  .empty-state{text-align:center;padding:48px 24px;color:var(--muted);font-size:14px;display:none}\n  .error-msg{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);border-radius:10px;padding:14px 18px;color:var(--error);font-family:'Space Mono',monospace;font-size:12px;display:none}\n  .loader{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}\n  @keyframes spin{to{transform:rotate(360deg)}}\n  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}\n</style>\n</head>\n<body>\n<header>\n  <span class=\"tag\">✦ AI Powered</span>\n  <h1>SQL Assistant</h1>\n  <p>Ask anything in plain English — get instant database results</p>\n</header>\n<div class=\"card\">\n  <div class=\"input-area\">\n    <label>Your Question</label>\n    <div class=\"input-row\">\n      <input type=\"text\" id=\"question\" placeholder=\"e.g. Which customer spent the most?\" />\n      <button id=\"askBtn\" onclick=\"askQuestion()\">Ask →</button>\n    </div>\n    <div class=\"suggestions\">\n      <span class=\"suggestion-chip\" onclick=\"fillQuestion(this)\">Who has the highest order?</span>\n      <span class=\"suggestion-chip\" onclick=\"fillQuestion(this)\">Show total per customer</span>\n      <span class=\"suggestion-chip\" onclick=\"fillQuestion(this)\">Who spent the least?</span>\n      <span class=\"suggestion-chip\" onclick=\"fillQuestion(this)\">How many orders each customer?</span>\n    </div>\n  </div>\n  <div class=\"divider\" id=\"divider\"></div>\n  <div class=\"status-bar\" id=\"statusBar\"><div class=\"dot\"></div><span id=\"statusText\">Running...</span></div>\n  <div class=\"error-msg\" id=\"errorMsg\"></div>\n  <div class=\"result-section\" id=\"resultSection\">\n    <div class=\"result-meta\"><span>RESULTS</span><span class=\"count\" id=\"rowCount\"></span></div>\n    <div class=\"table-wrapper\"><table><thead id=\"tableHead\"></thead><tbody id=\"tableBody\"></tbody></table></div>\n  </div>\n  <div class=\"empty-state\" id=\"emptyState\"><div>◎</div><div>No results found</div></div>\n</div>\n<script>\n  const WEBHOOK_URL='https://madhwii.app.n8n.cloud/webhook/ask-sql';\n  function fillQuestion(el){document.getElementById('question').value=el.textContent;document.getElementById('question').focus()}\n  document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter')askQuestion()});\n  function showStatus(msg,type='loading'){const b=document.getElementById('statusBar');b.className='status-bar '+type;b.style.display='flex';document.getElementById('statusText').textContent=msg;document.getElementById('divider').style.display='block'}\n  function hideAll(){['resultSection','emptyState','errorMsg','statusBar'].forEach(id=>document.getElementById(id).style.display='none')}\n  async function askQuestion(){\n    const q=document.getElementById('question').value.trim();\n    if(!q)return;\n    const btn=document.getElementById('askBtn');\n    btn.disabled=true;btn.innerHTML='<span class=\"loader\"></span>Asking...';\n    hideAll();document.getElementById('divider').style.display='block';\n    showStatus('Generating SQL & querying database...','loading');\n    try{\n      const res=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});\n      const data=await res.json();\n      if(!Array.isArray(data)||data.length===0){showStatus('Done','done');document.getElementById('emptyState').style.display='block';return}\n      showStatus('Done','done');\n      const keys=Object.keys(data[0]);\n      document.getElementById('tableHead').innerHTML='<tr>'+keys.map(k=>`<th>${k.replace(/_/g,' ')}</th>`).join('')+'</tr>';\n      document.getElementById('tableBody').innerHTML=data.map(row=>'<tr>'+keys.map(k=>`<td>${row[k]??'—'}</td>`).join('')+'</tr>').join('');\n      document.getElementById('rowCount').textContent=`${data.length} row${data.length!==1?'s':''}`;\n      document.getElementById('resultSection').style.display='block';\n    }catch(err){\n      showStatus('Error','error');\n      const e=document.getElementById('errorMsg');e.style.display='block';\n      e.textContent='⚠ Could not connect. Make sure your n8n workflow is active.';\n    }finally{btn.disabled=false;btn.innerHTML='Ask →'}\n  }\n</script>\n</body>\n</html>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b847dec6-7c16-4bfe-bf14-03a4c6f8e382",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": null
+}
